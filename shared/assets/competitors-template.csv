@@ -1,0 +1,3 @@
+brand,product,price_inr,units_per_pack,units_per_serving,servings_per_day,key_ingredient_mg_per_serving,date_seen,url
+Example A,Ashwagandha 60 capsules,499,60,1,1,500,2026-12-19,https://example.com/a
+Example B,Ashwagandha 90 tablets,899,90,1,2,300,2026-12-19,https://example.com/b

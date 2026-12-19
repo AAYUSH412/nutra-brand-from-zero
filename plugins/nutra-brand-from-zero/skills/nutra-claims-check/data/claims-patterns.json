@@ -1,0 +1,146 @@
+{
+  "note": "Case-insensitive regular expressions. Each pattern has positive and negative tests in tests/test_claims_scan.py. Severity: block = must change; warn = needs evidence, approval or rewording; info = check.",
+  "safe_phrases": [
+    "not for medicinal use",
+    "under medical treatment",
+    "consult (a|your) (physician|doctor|healthcare (professional|practitioner))",
+    "as directed by (a|your) (physician|doctor|healthcare (professional|practitioner))",
+    "not recommended (for|during|in)",
+    "not to exceed the (stated )?recommended daily usage",
+    "(stored|keep) out of (the )?reach of children",
+    "not to be used as a substitute for a varied diet",
+    "is not intended to diagnose, treat, cure or prevent any disease",
+    "this is only a brand name or trademark",
+    "best before"
+  ],
+  "groups": [
+    {
+      "id": "treat-cure",
+      "severity": "block",
+      "why": "Claims to treat, cure, mitigate or prevent a disease, disorder or condition are prohibited",
+      "source": "Nutra Regs 2022 reg 5(13)(a); Advertising & Claims reg 10(1)",
+      "patterns": [
+        "\\b(cures?|cured|curing)\\b",
+        "\\b(treats?|treating|treatment (of|for))\\b",
+        "\\b(heals?|healing)\\b",
+        "\\b(remed(y|ies)|therap(y|ies|eutic))\\b",
+        "\\b(prevents?|prevention of|preventive)\\b",
+        "\\b(mitigates?|alleviates?|reverses?|eliminates?)\\b",
+        "\\b(medicine|medicinal|drug)\\b"
+      ]
+    },
+    {
+      "id": "disease",
+      "severity": "block",
+      "why": "Names a disease, disorder or condition (Drugs & Magic Remedies Act Schedule or similar). Supplement copy may not refer to it",
+      "source": "DMR Act 1954 s.3(d) + Schedule; Nutra Regs 2022 reg 2(6), 5(13); Advertising & Claims reg 10(1)",
+      "patterns": [
+        "\\bdiabet(es|ic)\\b", "\\bcancer(s|ous)?\\b", "\\btumou?rs?\\b", "\\bthyroid\\b", "\\bgoitre\\b",
+        "\\bpco(s|d)\\b", "\\bpolycystic\\b", "\\bhypertension\\b", "\\b(high|low) blood pressure\\b", "\\bbp control\\b",
+        "\\barthritis\\b", "\\brheumat\\w*\\b", "\\bobes(e|ity)\\b", "\\bweight loss\\b", "\\bfat burn(er|ing)?\\b",
+        "\\b(in)?fertility\\b", "\\bsterility\\b", "\\bimpoten(ce|t)\\b", "\\berectile\\b", "\\bpremature ejaculation\\b",
+        "\\bmenopaus(e|al)\\b", "\\bmenstrua(l|tion)\\b", "\\bperiod pain\\b", "\\buter(us|ine)\\b", "\\bprostat(e|ic)\\b",
+        "\\b(kidney|gall|bladder) stones?\\b", "\\bfatty liver\\b", "\\basthma\\b", "\\bdepression\\b", "\\banxiety\\b",
+        "\\binsomnia\\b", "\\bmigraine\\b", "\\bepilep(sy|tic)\\b", "\\bheart disease\\b", "\\bcardiac\\b",
+        "\\bparalysis\\b", "\\bglaucoma\\b", "\\bcataract\\b", "\\bleucoderma\\b", "\\bvitiligo\\b", "\\bulcers?\\b",
+        "\\btuberculosis\\b", "\\bheight (growth|increase)\\b", "\\bbreast (enlargement|growth|size)\\b",
+        "\\bpsoriasis\\b", "\\beczema\\b", "\\bdementia\\b", "\\balzheimer'?s\\b", "\\bcovid\\b", "\\bdeficiency\\b"
+      ]
+    },
+    {
+      "id": "sexual",
+      "severity": "block",
+      "why": "Sexual capacity or pleasure wording, even without a disease name",
+      "source": "DMR Act 1954 s.3(b); Advertising & Claims reg 10(1)",
+      "patterns": [
+        "\\blibido\\b", "\\baphrodisiac\\b",
+        "\\bsex(ual)? (desire|drive|performance|stamina|power|pleasure|health|wellness)\\b",
+        "\\bbedroom (performance|stamina)\\b", "\\bmale enhancement\\b", "\\bperformance in bed\\b"
+      ]
+    },
+    {
+      "id": "hormone-steroid",
+      "severity": "block",
+      "why": "Hormones and steroids are outside these regulations; hormone-boosting claims imply drug action",
+      "source": "Nutra Regs 2022 reg 2(5); Advertising & Claims reg 10(1)",
+      "patterns": ["\\btestosterone\\b", "\\bestrogen\\b", "\\boestrogen\\b", "\\bsteroids?\\b", "\\banabolic\\b", "\\bhormone (booster|boosting|balance)\\b", "\\bhgh\\b"]
+    },
+    {
+      "id": "professional-endorsement",
+      "severity": "block",
+      "why": "Words implying the food is recommended, prescribed or approved by medical, nutrition or health professionals",
+      "source": "Advertising & Claims reg 10(2)",
+      "patterns": [
+        "\\b(doctors?|physicians?|dermatologists?|nutritionists?|dietitians?|dieticians?|pharmacists?|experts?)[- ](recommended|approved|prescribed|trusted|backed|formulated)\\b",
+        "\\brecommended by (doctors|physicians|experts|nutritionists|dietitians|health professionals)\\b",
+        "\\bmedically (approved|proven|recommended)\\b",
+        "\\bprescribed by\\b"
+      ]
+    },
+    {
+      "id": "fssai-logo-claim",
+      "severity": "block",
+      "why": "The FSSAI logo or licence may not be used to claim or promote",
+      "source": "Advertising & Claims reg 4(9)",
+      "patterns": ["\\bfssai[- ](approved|certified|endorsed|recommended|verified)\\b", "\\bapproved by fssai\\b", "\\bcertified by fssai\\b"]
+    },
+    {
+      "id": "home-made",
+      "severity": "block",
+      "why": "\"Home-made\", \"home cooked\" and similar misleading words shall not be used",
+      "source": "Advertising & Claims reg 9(2)",
+      "patterns": ["\\bhome[- ]?made\\b", "\\bhome[- ]cooked\\b", "\\bghar ka\\b"]
+    },
+    {
+      "id": "superlative",
+      "severity": "warn",
+      "why": "Unproven superlative or absolute. Must be truthful, substantiated and not misleading",
+      "source": "Advertising & Claims reg 4(1), 4(6), 4(13)",
+      "patterns": [
+        "(?:\\b(?:no\\.? ?1|number one)\\b|#\\s?1\\b)", "\\bbest\\b", "\\bstrongest\\b",
+        "\\bmost (effective|powerful|potent|bioavailable|advanced|trusted)\\b", "\\bworld'?s\\b",
+        "\\bindia'?s (best|first|only|no)\\b", "\\bunmatched\\b", "\\bguarantee(d)?\\b",
+        "\\b100 ?% (safe|effective|results|natural)\\b", "\\b(no|zero) side[- ]effects?\\b",
+        "\\bmiracle\\b", "\\bmagic(al)?\\b", "\\binstant(ly)?\\b", "\\bpermanent(ly)?\\b"
+      ]
+    },
+    {
+      "id": "clinical",
+      "severity": "warn",
+      "why": "Clinical wording implies scientific proof on this product. Needs product-level evidence; may need prior approval",
+      "source": "Advertising & Claims reg 4(6), 11; ASCI draft F&B guidelines (8 Dec 2026)",
+      "patterns": ["\\bclinically (proven|tested|backed|studied|shown)\\b", "\\bscientifically proven\\b", "\\bproven results?\\b", "\\blab[- ]tested to\\b"]
+    },
+    {
+      "id": "restricted-adjective",
+      "severity": "warn",
+      "why": "Allowed only under Schedule V conditions; as a brand/fancy name it may need the front-of-pack disclaimer",
+      "source": "Advertising & Claims reg 9(2), Schedule V; reg 4(7)",
+      "patterns": ["\\bnatural(ly)?\\b", "\\bfresh\\b", "\\bpure\\b", "\\boriginal\\b", "\\btraditional\\b", "\\bauthentic\\b", "\\bgenuine\\b", "\\breal\\b"]
+    },
+    {
+      "id": "healthy",
+      "severity": "warn",
+      "why": "A food shall not be described as \"healthy\" or presented as imparting health by itself",
+      "source": "Advertising & Claims reg 8(3)",
+      "patterns": ["\\bhealthy\\b"]
+    },
+    {
+      "id": "body-part",
+      "severity": "warn",
+      "why": "Structure/function wording about an organ or body part needs generally accepted scientific data and may need FSSAI acceptance. Ingredient-led wording is safer",
+      "source": "Nutra Regs 2022 reg 5(13)(b)",
+      "patterns": [
+        "\\bliver\\b", "\\bkidneys?\\b", "\\bheart\\b", "\\bbrain\\b", "\\blungs?\\b", "\\bjoints?\\b", "\\bbones?\\b",
+        "\\bskin\\b", "\\bhair\\b", "\\beyes?\\b", "\\bgut\\b", "\\bbreasts?\\b", "\\bsperm\\b", "\\bblood sugar\\b"
+      ]
+    },
+    {
+      "id": "wellness-buzzword",
+      "severity": "warn",
+      "why": "Vague efficacy claims FSSAI and ASCI regularly act on; need substantiation",
+      "source": "Advertising & Claims reg 4(1), 4(6)",
+      "patterns": ["\\bimmunity boost(er|ing)?\\b", "\\bboosts? immunity\\b", "\\bdetox(ify|ifies|ification)?\\b", "\\banti[- ]?ag(e|ing)\\b", "\\bburns? fat\\b", "\\bstress relief\\b", "\\bhair (fall|loss)\\b", "\\bacne\\b"]
+    }
+  ]
+}

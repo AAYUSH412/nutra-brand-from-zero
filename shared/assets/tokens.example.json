@@ -1,0 +1,16 @@
+{
+  "_note": "Design tokens for render_label.mjs. Fonts must be static TTF/OTF files (no variable fonts): list them in fontFaces with family, file, weight. Sizes are in pt; keep line-heights at multiples of 0.75pt (1 CSS px) or the leading check fails.",
+  "font": "Helvetica, Arial, sans-serif",
+  "fontFaces": [],
+  "ink": "#1a1a1a",
+  "muted": "#555555",
+  "accent": "#0b5cad",
+  "band": "#0b5cad",
+  "paper": "#ffffff",
+  "panels": [0.31, 0.28, 0.41],
+  "safe_mm": 2,
+  "small_pt": 4.5,
+  "small_lh_pt": 6,
+  "body_pt": 5.25,
+  "body_lh_pt": 6.75
+}

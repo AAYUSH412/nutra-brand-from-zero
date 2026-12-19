@@ -1,0 +1,58 @@
+name: regulatory-watch
+
+# Monthly: list FSSAI publications that touch this pack's topics and open one issue per new item.
+on:
+  schedule:
+    - cron: "30 4 1 * *"     # 1st of every month, 10:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch FSSAI listings
+        id: fetch
+        run: |
+          set +e
+          python3 -I shared/scripts/fetch_fssai.py --relevant-only --json > watch.json
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Open an issue if the check itself failed
+        if: steps.fetch.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Regulatory watch could not read fssai.gov.in ($(date +%Y-%m))"
+          gh issue list --state open --search "\"$title\" in:title" --json number --jq 'length' | grep -q '^0$' && \
+          gh issue create --title "$title" --label regulatory-watch \
+            --body "fetch_fssai.py exited with code ${{ steps.fetch.outputs.code }}. The FSSAI site format may have changed. Check the run log, fix the script, or check manually." || true
+      - name: One issue per new relevant publication
+        if: steps.fetch.outputs.code == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create regulatory-change --color B60205 --description "FSSAI publication that may change a rule file" 2>/dev/null || true
+          python3 -I - <<'PY'
+          import json, subprocess
+          data = json.load(open("watch.json"))
+          for item in data["new"]:
+              title = "FSSAI %s: %s" % (item["date"], item["title"][:180])
+              found = subprocess.run(["gh", "issue", "list", "--state", "all", "--search", '"%s" in:title' % item["title"][:60],
+                                      "--json", "number", "--jq", "length"], capture_output=True, text=True).stdout.strip()
+              if found and found != "0":
+                  continue
+              body = ("New FSSAI publication that mentions a topic this pack covers.\n\n"
+                      "- Date: %s\n- Category: %s\n- Link: %s\n\n"
+                      "To do: read it, decide whether a rule file changes, update `shared/references/` and its "
+                      "`last_checked`, run `tools/dev.sh sync && tools/dev.sh check`, release." % (item["date"], item["category"], item["link"]))
+              subprocess.run(["gh", "issue", "create", "--title", title, "--label", "regulatory-change", "--body", body], check=False)
+              print("opened:", title)
+          print("records parsed:", data["records_parsed"], "newest:", data["newest_record"], "new relevant:", len(data["new"]))
+          PY

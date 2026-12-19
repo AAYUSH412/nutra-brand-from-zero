@@ -1,0 +1,170 @@
+{
+  "spec_version": "1",
+  "product": {
+    "brand": "Examplebrand",
+    "name": "Ashwagandha Root Extract with Magnesium and Vitamin D3 Capsules",
+    "fancy_name": "Calm Daily",
+    "declared_category": "nutraceutical",
+    "form": "capsule",
+    "serving": {
+      "size": 1,
+      "unit": "capsule",
+      "per_day": 1,
+      "mass_g": 0.6
+    },
+    "pack": {
+      "count": 30,
+      "unit": "capsule"
+    },
+    "target_user": {
+      "description": "For adults 18+",
+      "rda_group": "Adult woman, sedentary (example only)",
+      "min_age_years": 18
+    },
+    "veg": true,
+    "directions": "Take 1 capsule a day with water after a meal, or as directed by your healthcare professional.",
+    "duration_of_use": "30 days",
+    "storage": "Store in a cool, dry place away from direct sunlight."
+  },
+  "ingredients": [
+    {
+      "name": "Ashwagandha",
+      "kind": "botanical",
+      "latin_name": "Withania somnifera",
+      "part": "Root",
+      "preparation": "extract",
+      "extract_ratio": "10:1",
+      "standardisation": "5% withanolides",
+      "amount": 300,
+      "unit": "mg",
+      "basis": null,
+      "compound": null,
+      "schedule_ref": "2022 Sch II #432; 2016 Sch IV #432 (confirm part and range in the PDF)"
+    },
+    {
+      "name": "Black Pepper",
+      "kind": "botanical",
+      "latin_name": "Piper nigrum",
+      "part": "Fruit",
+      "preparation": "extract",
+      "extract_ratio": null,
+      "standardisation": "95% piperine",
+      "amount": 5,
+      "unit": "mg",
+      "basis": null,
+      "compound": null,
+      "schedule_ref": "2022 Sch III #29 (piperine ≤15 mg/day, max 30 days)",
+      "limit_max_daily": 15,
+      "limit_unit": "mg",
+      "limit_of": "piperine",
+      "active_amount": 4.75,
+      "limit_max_duration_days": 30
+    },
+    {
+      "name": "Magnesium",
+      "kind": "nutrient",
+      "amount": 350,
+      "unit": "mg",
+      "basis": "compound",
+      "compound": "magnesium-bisglycinate",
+      "elemental_fraction": null,
+      "rda_value": null,
+      "rda_unit": "mg",
+      "rda_group": null,
+      "rda_source": null
+    },
+    {
+      "name": "Vitamin D3 (Cholecalciferol)",
+      "kind": "nutrient",
+      "amount": 10,
+      "unit": "mcg",
+      "basis": "elemental",
+      "compound": null,
+      "rda_value": null,
+      "rda_unit": "mcg",
+      "rda_group": null,
+      "rda_source": null
+    }
+  ],
+  "excipients": [
+    {
+      "name": "Hydroxypropyl methylcellulose (capsule shell)",
+      "function": "capsule shell",
+      "ins": "464"
+    },
+    {
+      "name": "Microcrystalline cellulose",
+      "function": "bulking agent",
+      "ins": "460(i)"
+    },
+    {
+      "name": "Magnesium stearate",
+      "function": "anticaking agent",
+      "ins": "470"
+    }
+  ],
+  "nutrition_per_serving": {
+    "energy_kcal": 1.2,
+    "protein_g": 0.1,
+    "carbohydrate_g": 0.2,
+    "total_sugars_g": 0,
+    "added_sugars_g": 0,
+    "total_fat_g": 0,
+    "sodium_mg": 0.5
+  },
+  "allergens": {
+    "contains": [],
+    "may_contain": []
+  },
+  "cautions": [
+    "Consult a physician if you are pregnant, nursing, or under medical treatment."
+  ],
+  "claims": [
+    "Supports a sense of calm as part of a balanced diet"
+  ],
+  "trademarks": [
+    {
+      "mark": "Examplebrand",
+      "symbol": "™",
+      "registration_no": null,
+      "class": "5"
+    }
+  ],
+  "business": {
+    "brand_owner": {
+      "role": "Marketed by",
+      "name": "Example Brand Pvt. Ltd.",
+      "address": "Example Address, Example City, Example State 000000",
+      "fssai_licence": "00000000000000"
+    },
+    "manufacturer": {
+      "role": "Manufactured by",
+      "name": "Example Manufacturing Unit",
+      "address": "Plot 0, Example Industrial Estate, Example City 000000",
+      "fssai_licence": "11111111111111"
+    },
+    "consumer_care": {
+      "phone": "+91 00000 00000",
+      "email": "care@example.com",
+      "address": "Example Address, Example City 000000"
+    }
+  },
+  "commercial": {
+    "mrp_inr": 499,
+    "batch": "EX0001",
+    "mfg": "2026-12",
+    "exp": "2028-11",
+    "print_date": "2027-01-15"
+  },
+  "package": {
+    "shape": "cylindrical",
+    "height_mm": 85,
+    "diameter_mm": 45,
+    "label": {
+      "trim_width_mm": 140,
+      "trim_height_mm": 50,
+      "bleed_mm": 3
+    }
+  },
+  "_note": "Example with nutrients: %RDA stays MISSING until you enter ICMR-NIN values (rda_value, rda_group, rda_source). The pack never invents RDA values."
+}

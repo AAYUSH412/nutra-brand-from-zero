@@ -1,0 +1,278 @@
+{
+  "note": "Calculated from molecular formulas with standard atomic weights. Anhydrous unless stated; hydrates, and real raw materials, differ. The supplier's certificate of analysis wins.",
+  "salts": [
+    {
+      "key": "magnesium-oxide",
+      "name": "Magnesium oxide",
+      "formula": "MgO",
+      "nutrient": "magnesium",
+      "molar_mass": 40.304,
+      "active": "Mg",
+      "fraction": 0.603
+    },
+    {
+      "key": "magnesium-citrate",
+      "name": "Magnesium citrate (trimagnesium dicitrate, anhydrous)",
+      "formula": "Mg3(C6H5O7)2",
+      "nutrient": "magnesium",
+      "molar_mass": 451.113,
+      "active": "Mg",
+      "fraction": 0.1616
+    },
+    {
+      "key": "magnesium-bisglycinate",
+      "name": "Magnesium bisglycinate",
+      "formula": "C4H8MgN2O4",
+      "nutrient": "magnesium",
+      "molar_mass": 172.423,
+      "active": "Mg",
+      "fraction": 0.141
+    },
+    {
+      "key": "magnesium-carbonate",
+      "name": "Magnesium carbonate",
+      "formula": "MgCO3",
+      "nutrient": "magnesium",
+      "molar_mass": 84.313,
+      "active": "Mg",
+      "fraction": 0.2883
+    },
+    {
+      "key": "magnesium-malate",
+      "name": "Magnesium malate",
+      "formula": "C4H4MgO5",
+      "nutrient": "magnesium",
+      "molar_mass": 156.376,
+      "active": "Mg",
+      "fraction": 0.1554
+    },
+    {
+      "key": "zinc-oxide",
+      "name": "Zinc oxide",
+      "formula": "ZnO",
+      "nutrient": "zinc",
+      "molar_mass": 81.379,
+      "active": "Zn",
+      "fraction": 0.8034
+    },
+    {
+      "key": "zinc-gluconate",
+      "name": "Zinc gluconate (anhydrous)",
+      "formula": "C12H22O14Zn",
+      "nutrient": "zinc",
+      "molar_mass": 455.674,
+      "active": "Zn",
+      "fraction": 0.1435
+    },
+    {
+      "key": "zinc-citrate",
+      "name": "Zinc citrate (anhydrous)",
+      "formula": "Zn3(C6H5O7)2",
+      "nutrient": "zinc",
+      "molar_mass": 574.338,
+      "active": "Zn",
+      "fraction": 0.3415
+    },
+    {
+      "key": "zinc-bisglycinate",
+      "name": "Zinc bisglycinate",
+      "formula": "C4H8N2O4Zn",
+      "nutrient": "zinc",
+      "molar_mass": 213.498,
+      "active": "Zn",
+      "fraction": 0.3062
+    },
+    {
+      "key": "zinc-picolinate",
+      "name": "Zinc picolinate",
+      "formula": "C12H8N2O4Zn",
+      "nutrient": "zinc",
+      "molar_mass": 309.586,
+      "active": "Zn",
+      "fraction": 0.2112
+    },
+    {
+      "key": "zinc-sulphate-monohydrate",
+      "name": "Zinc sulphate monohydrate",
+      "formula": "ZnSO4.H2O",
+      "nutrient": "zinc",
+      "molar_mass": 179.451,
+      "active": "Zn",
+      "fraction": 0.3643
+    },
+    {
+      "key": "calcium-carbonate",
+      "name": "Calcium carbonate",
+      "formula": "CaCO3",
+      "nutrient": "calcium",
+      "molar_mass": 100.086,
+      "active": "Ca",
+      "fraction": 0.4004
+    },
+    {
+      "key": "calcium-citrate",
+      "name": "Calcium citrate (anhydrous)",
+      "formula": "Ca3(C6H5O7)2",
+      "nutrient": "calcium",
+      "molar_mass": 498.432,
+      "active": "Ca",
+      "fraction": 0.2412
+    },
+    {
+      "key": "ferrous-fumarate",
+      "name": "Ferrous fumarate",
+      "formula": "C4H2FeO4",
+      "nutrient": "iron",
+      "molar_mass": 169.901,
+      "active": "Fe",
+      "fraction": 0.3287
+    },
+    {
+      "key": "ferrous-sulphate",
+      "name": "Ferrous sulphate (anhydrous)",
+      "formula": "FeSO4",
+      "nutrient": "iron",
+      "molar_mass": 151.901,
+      "active": "Fe",
+      "fraction": 0.3676
+    },
+    {
+      "key": "ferrous-bisglycinate",
+      "name": "Ferrous bisglycinate",
+      "formula": "C4H8FeN2O4",
+      "nutrient": "iron",
+      "molar_mass": 203.963,
+      "active": "Fe",
+      "fraction": 0.2738
+    },
+    {
+      "key": "ferrous-gluconate",
+      "name": "Ferrous gluconate (anhydrous)",
+      "formula": "C12H22FeO14",
+      "nutrient": "iron",
+      "molar_mass": 446.139,
+      "active": "Fe",
+      "fraction": 0.1252
+    },
+    {
+      "key": "sodium-selenite",
+      "name": "Sodium selenite",
+      "formula": "Na2SeO3",
+      "nutrient": "selenium",
+      "molar_mass": 172.948,
+      "active": "Se",
+      "fraction": 0.4566
+    },
+    {
+      "key": "selenomethionine",
+      "name": "L-Selenomethionine",
+      "formula": "C5H11NO2Se",
+      "nutrient": "selenium",
+      "molar_mass": 196.119,
+      "active": "Se",
+      "fraction": 0.4027
+    },
+    {
+      "key": "chromium-picolinate",
+      "name": "Chromium picolinate",
+      "formula": "C18H12CrN3O6",
+      "nutrient": "chromium",
+      "molar_mass": 418.305,
+      "active": "Cr",
+      "fraction": 0.1243
+    },
+    {
+      "key": "potassium-iodide",
+      "name": "Potassium iodide",
+      "formula": "KI",
+      "nutrient": "iodine",
+      "molar_mass": 166.002,
+      "active": "I",
+      "fraction": 0.7645
+    },
+    {
+      "key": "copper-gluconate",
+      "name": "Copper gluconate (anhydrous)",
+      "formula": "C12H22CuO14",
+      "nutrient": "copper",
+      "molar_mass": 453.84,
+      "active": "Cu",
+      "fraction": 0.14
+    },
+    {
+      "key": "manganese-gluconate",
+      "name": "Manganese gluconate (anhydrous)",
+      "formula": "C12H22MnO14",
+      "nutrient": "manganese",
+      "molar_mass": 445.232,
+      "active": "Mn",
+      "fraction": 0.1234
+    },
+    {
+      "key": "pyridoxine-hcl",
+      "name": "Pyridoxine hydrochloride",
+      "formula": "C8H12ClNO3",
+      "nutrient": "vitamin B6 (as pyridoxine)",
+      "molar_mass": 205.638,
+      "active": "C8H11NO3",
+      "fraction": 0.8227
+    },
+    {
+      "key": "thiamine-hcl",
+      "name": "Thiamine hydrochloride",
+      "formula": "C12H18Cl2N4OS",
+      "nutrient": "vitamin B1 (as thiamine)",
+      "molar_mass": 337.263,
+      "active": "C12H17N4OS",
+      "fraction": 0.7868
+    },
+    {
+      "key": "thiamine-mononitrate",
+      "name": "Thiamine mononitrate",
+      "formula": "C12H17N5O4S",
+      "nutrient": "vitamin B1 (as thiamine)",
+      "molar_mass": 327.359,
+      "active": "C12H17N4OS",
+      "fraction": 0.8106
+    },
+    {
+      "key": "calcium-pantothenate",
+      "name": "Calcium D-pantothenate",
+      "formula": "C18H32CaN2O10",
+      "nutrient": "vitamin B5 (as pantothenic acid)",
+      "molar_mass": 476.536,
+      "active": "C9H17NO5",
+      "fraction": 0.9201
+    },
+    {
+      "key": "nicotinamide",
+      "name": "Nicotinamide",
+      "formula": "C6H6N2O",
+      "nutrient": "vitamin B3 (as niacin equivalent, 1:1 by weight)",
+      "molar_mass": 122.127,
+      "active": "C6H6N2O",
+      "fraction": 1.0
+    }
+  ],
+  "vitamin_units": {
+    "vitamin_d": {
+      "note": "1 mcg cholecalciferol (D3) = 40 IU",
+      "iu_per_mcg": 40
+    },
+    "vitamin_a_retinol": {
+      "note": "1 mcg retinol = 3.33 IU",
+      "iu_per_mcg": 3.33
+    },
+    "vitamin_e_d_alpha_tocopherol": {
+      "note": "1 mg d-alpha-tocopherol = 1.49 IU",
+      "iu_per_mg": 1.49
+    },
+    "vitamin_e_dl_alpha_tocopheryl_acetate": {
+      "note": "1 mg dl-alpha-tocopheryl acetate = 1 IU (USP)",
+      "iu_per_mg": 1.0
+    },
+    "folate_dfe": {
+      "note": "1 mcg folic acid (with food) = 1.7 mcg DFE; 1 mcg food folate = 1 mcg DFE. State which form the RDA uses"
+    }
+  }
+}

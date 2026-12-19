@@ -1,0 +1,157 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/AAYUSH412/nutra-brand-from-zero/spec.schema.json",
+  "title": "Nutraceutical product spec (India)",
+  "description": "One product. Every skill in nutra-brand-from-zero reads this file; nothing is retyped. Unknown values stay null and make the build fail visibly. They are never guessed.",
+  "type": "object",
+  "required": ["spec_version", "product", "ingredients", "business", "commercial", "package"],
+  "properties": {
+    "spec_version": { "const": "1" },
+    "product": {
+      "type": "object",
+      "required": ["brand", "name", "declared_category", "form", "serving", "pack", "target_user", "veg"],
+      "properties": {
+        "brand": { "type": "string" },
+        "name": { "type": "string", "description": "Name of food indicating its true nature (Labelling reg 5(1))" },
+        "fancy_name": { "type": ["string", "null"], "description": "Optional coined/brand/trade name" },
+        "declared_category": { "enum": ["health_supplement", "nutraceutical"] },
+        "form": { "enum": ["capsule", "tablet", "softgel", "powder", "gummy", "liquid", "sachet", "other"] },
+        "serving": {
+          "type": "object", "required": ["size", "unit", "per_day"],
+          "properties": {
+            "size": { "type": "number", "exclusiveMinimum": 0 },
+            "unit": { "type": "string", "description": "capsule, tablet, g, ml …" },
+            "per_day": { "type": "number", "exclusiveMinimum": 0, "description": "servings per day" },
+            "mass_g": { "type": ["number", "null"], "description": "mass of one serving in grams (for the nutrition panel)" }
+          }
+        },
+        "pack": {
+          "type": "object", "required": ["count", "unit"],
+          "properties": { "count": { "type": "number" }, "unit": { "type": "string" } }
+        },
+        "target_user": {
+          "type": "object", "required": ["description"],
+          "properties": {
+            "description": { "type": "string", "description": "Printed target group, e.g. 'For adults 18+'" },
+            "rda_group": { "type": ["string", "null"], "description": "ICMR-NIN group used for %RDA, e.g. 'Adult woman, sedentary'" },
+            "min_age_years": { "type": ["number", "null"] }
+          }
+        },
+        "veg": { "type": "boolean" },
+        "directions": { "type": ["string", "null"] },
+        "duration_of_use": { "type": ["string", "null"] }
+      }
+    },
+    "ingredients": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "kind", "amount", "unit"],
+        "properties": {
+          "name": { "type": "string", "description": "Common name as printed, e.g. 'Ashwagandha'" },
+          "kind": { "enum": ["botanical", "nutrient", "isolate", "probiotic", "prebiotic", "other"] },
+          "latin_name": { "type": ["string", "null"], "description": "Required for botanicals, e.g. 'Withania somnifera'" },
+          "part": { "type": ["string", "null"], "description": "Plant part used. Required for botanicals (FSSAI advisory 15 Oct 2026)" },
+          "preparation": { "type": ["string", "null"], "description": "extract, powder, oil …" },
+          "extract_ratio": { "type": ["string", "null"], "description": "e.g. '10:1' (needed to compare with raw-herb ranges)" },
+          "standardisation": { "type": ["string", "null"], "description": "e.g. '5% withanolides'" },
+          "amount": { "type": ["number", "null"] },
+          "unit": { "enum": ["mg", "mcg", "g", "IU", "CFU"] },
+          "basis": { "enum": ["elemental", "compound", null], "description": "For nutrients: is 'amount' the element/vitamer, or the whole compound?" },
+          "compound": { "type": ["string", "null"], "description": "Salt or form, e.g. 'zinc gluconate' (key in data/salts.json if possible)" },
+          "elemental_fraction": { "type": ["number", "null"], "description": "From the supplier CoA; overrides data/salts.json" },
+          "rda_value": { "type": ["number", "null"] },
+          "rda_unit": { "type": ["string", "null"] },
+          "rda_group": { "type": ["string", "null"] },
+          "rda_source": { "type": ["string", "null"], "description": "e.g. 'ICMR-NIN 2020, Table …'" },
+          "branded": {
+            "type": ["object", "null"],
+            "properties": { "mark": { "type": "string" }, "owner": { "type": "string" }, "approval_received": { "type": "boolean" } }
+          },
+          "schedule_ref": { "type": ["string", "null"], "description": "Where it is listed, e.g. '2022 Sch II #432; 2016 Sch IV #432'" },
+          "limit_max_daily": { "type": ["number", "null"], "description": "Maximum per day from the schedule row, in limit_unit (of the marker/active if limit_of says so)" },
+          "limit_min_daily": { "type": ["number", "null"] },
+          "limit_unit": { "type": ["string", "null"] },
+          "limit_of": { "type": ["string", "null"], "description": "What the limit measures: 'ingredient', 'raw herb', or a marker such as 'piperine'" },
+          "active_amount": { "type": ["number", "null"], "description": "Amount of the marker per serving, when limit_of is a marker (e.g. mg piperine)" },
+          "limit_max_duration_days": { "type": ["number", "null"], "description": "Duration-of-use limit from the schedule row" }
+        }
+      }
+    },
+    "excipients": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["name", "function"],
+        "properties": { "name": { "type": "string" }, "function": { "type": "string" }, "ins": { "type": ["string", "null"] } }
+      }
+    },
+    "nutrition_per_serving": {
+      "type": ["object", "null"],
+      "properties": {
+        "energy_kcal": { "type": ["number", "null"] }, "protein_g": { "type": ["number", "null"] },
+        "carbohydrate_g": { "type": ["number", "null"] }, "total_sugars_g": { "type": ["number", "null"] },
+        "added_sugars_g": { "type": ["number", "null"] }, "total_fat_g": { "type": ["number", "null"] },
+        "sodium_mg": { "type": ["number", "null"] }
+      }
+    },
+    "allergens": {
+      "type": "object",
+      "properties": { "contains": { "type": "array", "items": { "type": "string" } }, "may_contain": { "type": "array", "items": { "type": "string" } } }
+    },
+    "cautions": { "type": "array", "items": { "type": "string" }, "description": "Extra precautions the manufacturer requires" },
+    "claims": { "type": "array", "items": { "type": "string" }, "description": "Every tagline, benefit line or marketing sentence that will appear on the pack or listing" },
+    "trademarks": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["mark", "symbol"],
+        "properties": { "mark": { "type": "string" }, "symbol": { "enum": ["™", "®", ""] }, "registration_no": { "type": ["string", "null"] }, "class": { "type": ["string", "null"] } }
+      }
+    },
+    "business": {
+      "type": "object", "required": ["brand_owner", "consumer_care"],
+      "properties": {
+        "brand_owner": { "$ref": "#/definitions/party" },
+        "manufacturer": { "anyOf": [{ "$ref": "#/definitions/party" }, { "type": "null" }] },
+        "consumer_care": {
+          "type": "object",
+          "properties": { "phone": { "type": ["string", "null"] }, "email": { "type": ["string", "null"] }, "address": { "type": ["string", "null"] } }
+        }
+      }
+    },
+    "commercial": {
+      "type": "object",
+      "properties": {
+        "mrp_inr": { "type": ["number", "null"] }, "batch": { "type": ["string", "null"] },
+        "mfg": { "type": ["string", "null"], "description": "YYYY-MM" }, "exp": { "type": ["string", "null"], "description": "YYYY-MM" },
+        "print_date": { "type": ["string", "null"], "description": "YYYY-MM-DD. Selects which amendments are in force" }
+      }
+    },
+    "package": {
+      "type": "object", "required": ["shape"],
+      "properties": {
+        "shape": { "enum": ["cylindrical", "rectangular", "other"] },
+        "height_mm": { "type": ["number", "null"] },
+        "diameter_mm": { "type": ["number", "null"] },
+        "width_mm": { "type": ["number", "null"] },
+        "total_surface_cm2": { "type": ["number", "null"] },
+        "label": {
+          "type": ["object", "null"],
+          "description": "The printed wrap label, for the artwork skill",
+          "properties": { "trim_width_mm": { "type": "number" }, "trim_height_mm": { "type": "number" }, "bleed_mm": { "type": "number" } }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "party": {
+      "type": "object",
+      "required": ["role", "name", "address", "fssai_licence"],
+      "properties": {
+        "role": { "enum": ["Manufactured by", "Marketed by", "Manufactured & Marketed by", "Packed & Marketed by"] },
+        "name": { "type": "string" },
+        "address": { "type": "string", "description": "Exactly as on the FSSAI licence" },
+        "fssai_licence": { "type": ["string", "null"], "pattern": "^[0-9]{14}$" }
+      }
+    }
+  }
+}

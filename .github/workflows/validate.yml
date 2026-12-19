@@ -1,0 +1,40 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+      - name: Shared files in sync with every skill
+        run: python3 -I tools/sync_shared.py --check
+      - name: Unit tests
+        run: python3 -I -W error::ResourceWarning -m unittest discover -s tests -v
+      - name: Plugin directory limits
+        run: python3 -I tools/check_plugin.py
+      - name: Manifests are valid JSON
+        run: |
+          for f in .claude-plugin/marketplace.json .agents/plugins/marketplace.json \
+                   plugins/nutra-brand-from-zero/plugin.json plugins/nutra-brand-from-zero/.claude-plugin/plugin.json; do
+            python3 -I -m json.tool "$f" > /dev/null && echo "ok $f"
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Render the example label (headless Chrome is preinstalled on ubuntu-latest)
+        run: |
+          mkdir -p out
+          python3 -I shared/scripts/build_label_content.py shared/spec/example-spec.json --out out
+          CHROME_PATH="$(command -v google-chrome || command -v chromium)" \
+            node shared/scripts/render_label.mjs out/label-content.json --tokens shared/assets/tokens.example.json --out out/render
+          python3 -I shared/scripts/pdf_check.py out/render/label.pdf
