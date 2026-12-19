@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1: 2026-12-19
+
+Fixed: skills installed on their own were missing rule files their references link to (36 broken
+links). Most visibly, `fssai-product-category` could not read the 15 Oct 2026 botanical advisory, so
+it could not report Annexure I cautions. Now every regulatory skill carries the complete rule set,
+the schedules and the data files, and `fssai-product-category` checks botanical cautions as a step.
+
+Added: `tests/test_skill_files.py` fails the build if any skill's SKILL.md, reference links or
+scripts point to a file that skill doesn't ship.
+
 ## 0.1.0: 2026-12-19
 
 First release. Nine skills:

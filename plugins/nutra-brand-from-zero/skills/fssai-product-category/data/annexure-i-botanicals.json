@@ -1,0 +1,359 @@
+{
+  "source": "FSSAI advisory 15 Oct 2026, Annexure I",
+  "url": "https://fssai.gov.in/docs/food-law/advisory/Advisory%20dated%2015.10.2026%20-%20Warning%20statement%20on%20botanicals.pdf",
+  "rows": [
+    {
+      "annexure_no": 1,
+      "botanical": "Azadirachta indica A. Juss.",
+      "latin_keys": [
+        "azadirachta indica"
+      ],
+      "parts": [
+        "leaf"
+      ],
+      "common_names": [
+        "Nimba",
+        "Neem",
+        "Margosa tree"
+      ],
+      "permitted_range_raw_herb": "1–3 g (as powder)",
+      "cautions": [
+        "Not recommended for males and females planning to conceive"
+      ]
+    },
+    {
+      "annexure_no": 1,
+      "botanical": "Azadirachta indica A. Juss.",
+      "latin_keys": [
+        "azadirachta indica"
+      ],
+      "parts": [
+        "fruit"
+      ],
+      "common_names": [
+        "Neem"
+      ],
+      "permitted_range_raw_herb": "1–2 g (as pulp)",
+      "cautions": [
+        "Not recommended for males and females planning to conceive",
+        "Not recommended for children below 5 years"
+      ]
+    },
+    {
+      "annexure_no": 2,
+      "botanical": "Carica papaya L.",
+      "latin_keys": [
+        "carica papaya"
+      ],
+      "parts": [
+        "unripe fruit"
+      ],
+      "common_names": [
+        "Papita"
+      ],
+      "permitted_range_raw_herb": "30–50 g",
+      "cautions": [
+        "Not recommended during pregnancy"
+      ]
+    },
+    {
+      "annexure_no": 2,
+      "botanical": "Carica papaya L.",
+      "latin_keys": [
+        "carica papaya"
+      ],
+      "parts": [
+        "leaf",
+        "juice"
+      ],
+      "common_names": [
+        "Papita"
+      ],
+      "permitted_range_raw_herb": "5–10 g/ml (for decoction)",
+      "cautions": [
+        "Not recommended during pregnancy"
+      ]
+    },
+    {
+      "annexure_no": 3,
+      "botanical": "Coccinia grandis (L.) Voigt. / C. indica / C. cardifolia (syn)",
+      "latin_keys": [
+        "coccinia grandis",
+        "coccinia indica",
+        "coccinia cardifolia"
+      ],
+      "parts": [
+        "leaf"
+      ],
+      "common_names": [
+        "Bimbi",
+        "Kundru phal",
+        "Kuntru shak"
+      ],
+      "permitted_range_raw_herb": "5–10 g",
+      "cautions": [
+        "Not recommended for children below 5 years"
+      ]
+    },
+    {
+      "annexure_no": 4,
+      "botanical": "Coffea arabica / C. robusta",
+      "latin_keys": [
+        "coffea arabica",
+        "coffea robusta"
+      ],
+      "parts": [
+        "seed (dry",
+        "green)"
+      ],
+      "common_names": [
+        "Kaaphi",
+        "Kahava",
+        "Coffee"
+      ],
+      "permitted_range_raw_herb": "3–5 g",
+      "cautions": [
+        "Not recommended for children below 5 years"
+      ]
+    },
+    {
+      "annexure_no": 5,
+      "botanical": "Coleus forskohlii / C. aromaticus / C. barbatus (syn)",
+      "latin_keys": [
+        "coleus forskohlii",
+        "coleus aromaticus",
+        "coleus barbatus"
+      ],
+      "parts": [
+        "root",
+        "leaf",
+        "whole plant"
+      ],
+      "common_names": [
+        "Gandiva",
+        "Pathachoor",
+        "Parn-yavani"
+      ],
+      "permitted_range_raw_herb": "3–5 g (as powder)",
+      "cautions": [
+        "Not recommended for children below 5 years"
+      ]
+    },
+    {
+      "annexure_no": 6,
+      "botanical": "Daucus carota L.",
+      "latin_keys": [
+        "daucus carota"
+      ],
+      "parts": [
+        "seed"
+      ],
+      "common_names": [
+        "Gajar"
+      ],
+      "permitted_range_raw_herb": "1–2 g (as powder)",
+      "cautions": [
+        "Not recommended during pregnancy"
+      ]
+    },
+    {
+      "annexure_no": 7,
+      "botanical": "Euphorbia neriifolia / E. pilosa / E. royalana / E. dracunculoides",
+      "latin_keys": [
+        "euphorbia neriifolia",
+        "euphorbia pilosa",
+        "euphorbia royalana",
+        "euphorbia dracunculoides"
+      ],
+      "parts": [
+        "leaf"
+      ],
+      "common_names": [
+        "Snuhi",
+        "Thuhar",
+        "Sehund"
+      ],
+      "permitted_range_raw_herb": "3–5 g (as fresh)",
+      "cautions": [
+        "Not recommended for children below 5 years and pregnant women"
+      ]
+    },
+    {
+      "annexure_no": 8,
+      "botanical": "Hibiscus rosasinensis L.",
+      "latin_keys": [
+        "hibiscus rosasinensis"
+      ],
+      "parts": [
+        "flower"
+      ],
+      "common_names": [
+        "Japakusum",
+        "Gudahal"
+      ],
+      "permitted_range_raw_herb": "1–3 g (as powder)",
+      "cautions": [
+        "Not recommended during pregnancy"
+      ]
+    },
+    {
+      "annexure_no": 9,
+      "botanical": "Ipomia nil Linn. / Convolvulus nil Linn. / Convolvulus biobatus (syn)",
+      "latin_keys": [
+        "ipomia nil",
+        "convolvulus nil",
+        "convolvulus biobatus"
+      ],
+      "parts": [
+        "seed"
+      ],
+      "common_names": [
+        "Shankhini",
+        "Krishanbeej",
+        "Kaaladana"
+      ],
+      "permitted_range_raw_herb": "3–5 g",
+      "cautions": [
+        "Not recommended in children below 5 years and pregnant women"
+      ]
+    },
+    {
+      "annexure_no": 10,
+      "botanical": "Lepidium sativum L.",
+      "latin_keys": [
+        "lepidium sativum"
+      ],
+      "parts": [
+        "seed"
+      ],
+      "common_names": [
+        "Chandershoola",
+        "Chansur",
+        "Halon",
+        "Garden cress"
+      ],
+      "permitted_range_raw_herb": "3–6 g (as powder)",
+      "cautions": [
+        "Not recommended during pregnancy"
+      ]
+    },
+    {
+      "annexure_no": 11,
+      "botanical": "Operculina turpethum / Ipomea turpethum (syn)",
+      "latin_keys": [
+        "operculina turpethum",
+        "ipomea turpethum"
+      ],
+      "parts": [
+        "root",
+        "seed"
+      ],
+      "common_names": [
+        "Trivrat",
+        "Nishoth"
+      ],
+      "permitted_range_raw_herb": "1–3 g",
+      "cautions": [
+        "Not recommended for children below 5 years"
+      ]
+    },
+    {
+      "annexure_no": 12,
+      "botanical": "Piper betle L.",
+      "latin_keys": [
+        "piper betle"
+      ],
+      "parts": [
+        "leaf"
+      ],
+      "common_names": [
+        "Tambula",
+        "Pana-patta",
+        "Paan"
+      ],
+      "permitted_range_raw_herb": "2–5 g",
+      "cautions": [
+        "Not recommended for children below 5 years"
+      ]
+    },
+    {
+      "annexure_no": 13,
+      "botanical": "Plumbago zeylanica Linn. / P. indica",
+      "latin_keys": [
+        "plumbago zeylanica",
+        "plumbago indica"
+      ],
+      "parts": [
+        "root"
+      ],
+      "common_names": [
+        "Chitraka",
+        "Chitra-sfed",
+        "Lalpushp"
+      ],
+      "permitted_range_raw_herb": "1–2 g (as powder) after purification",
+      "cautions": [
+        "Not recommended for children below 5 years and pregnant women"
+      ]
+    },
+    {
+      "annexure_no": 14,
+      "botanical": "Putranjiva roxburghii",
+      "latin_keys": [
+        "putranjiva roxburghii"
+      ],
+      "parts": [
+        "fruit seed kernel"
+      ],
+      "common_names": [
+        "Putrajivak",
+        "Jiya-pota"
+      ],
+      "permitted_range_raw_herb": "3–6 g",
+      "cautions": [
+        "Not recommended for children below 5 years"
+      ]
+    },
+    {
+      "annexure_no": 15,
+      "botanical": "Rumex vesicarius L. / R. nepalensis / R. maritimus / R. acetosella",
+      "latin_keys": [
+        "rumex vesicarius",
+        "rumex nepalensis",
+        "rumex maritimus",
+        "rumex acetosella"
+      ],
+      "parts": [
+        "leaf"
+      ],
+      "common_names": [
+        "Ambat chukka",
+        "Chukra"
+      ],
+      "permitted_range_raw_herb": "10–20 g",
+      "cautions": [
+        "Not recommended for children below 5 years"
+      ]
+    },
+    {
+      "annexure_no": 16,
+      "botanical": "Trichosanthes bracteata Lam. / T. palmata Roxb. (syn)",
+      "latin_keys": [
+        "trichosanthes bracteata",
+        "trichosanthes palmata"
+      ],
+      "parts": [
+        "root",
+        "fruit"
+      ],
+      "common_names": [
+        "Inder Vaaruni",
+        "Vishaalaa"
+      ],
+      "permitted_range_raw_herb": "0.5–1 g (as powder)",
+      "cautions": [
+        "Not recommended for children below 5 years and pregnant women"
+      ]
+    }
+  ]
+}

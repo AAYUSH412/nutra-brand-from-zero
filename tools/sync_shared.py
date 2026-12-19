@@ -18,42 +18,33 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHARED = os.path.join(ROOT, "shared")
 SKILLS = os.path.join(ROOT, "plugins", "nutra-brand-from-zero", "skills")
 
-REF_CORE = ["references/sources.md"]
+# Rule files link to one another, so a skill that carries any of them carries all of them.
+RULES = [
+    "references/README.md", "references/sources.md", "references/nutra-regulations.md",
+    "references/botanical-advisory-2026-10-15.md", "references/labelling-display.md",
+    "references/advertising-claims.md", "references/dmr-act-1954.md",
+    "references/trademarks-branded-ingredients.md", "references/legal-metrology.md",
+    "references/rda-and-nutrition-panel.md", "references/schedules/",
+]
+DATA = ["data/salts.json", "data/annexure-i-botanicals.json"]
+COMMON = ["scripts/nutra_common.py"] + DATA
+
 MAP = {
-    "nutra-market-research": [
+    "nutra-market-research": RULES + [
         "scripts/price_per_serving.py", "scripts/claims_scan.py", "scripts/find_ingredient.py",
-        "data/claims-patterns.json", "references/market-research-method.md", "references/advertising-claims.md",
-        "references/dmr-act-1954.md", "references/nutra-regulations.md", "references/schedules/",
-        "assets/market-brief-template.md", "assets/competitors-template.csv"] + REF_CORE,
-    "fssai-product-category": [
-        "scripts/find_ingredient.py", "scripts/nutra_common.py", "references/README.md",
-        "references/nutra-regulations.md", "references/schedules/", "spec/"] + REF_CORE,
-    "nutra-formulation-limits": [
-        "scripts/check_formulation.py", "scripts/find_ingredient.py", "scripts/nutra_common.py",
-        "data/salts.json", "data/annexure-i-botanicals.json", "references/README.md",
-        "references/nutra-regulations.md", "references/botanical-advisory-2026-10-15.md",
-        "references/rda-and-nutrition-panel.md", "references/schedules/", "spec/"] + REF_CORE,
-    "nutra-claims-check": [
-        "scripts/claims_scan.py", "data/claims-patterns.json", "references/advertising-claims.md",
-        "references/dmr-act-1954.md", "references/trademarks-branded-ingredients.md",
-        "references/nutra-regulations.md"] + REF_CORE,
-    "fssai-label-content": [
-        "scripts/build_label_content.py", "scripts/nutra_common.py", "data/salts.json",
-        "data/annexure-i-botanicals.json", "references/README.md", "references/labelling-display.md",
-        "references/nutra-regulations.md", "references/botanical-advisory-2026-10-15.md",
-        "references/legal-metrology.md", "references/rda-and-nutrition-panel.md",
-        "references/trademarks-branded-ingredients.md", "spec/"] + REF_CORE,
-    "nutra-label-artwork": [
-        "scripts/render_label.mjs", "references/artwork-rules.md", "references/labelling-display.md",
-        "assets/tokens.example.json"],
-    "nutra-design-concepts": [
-        "scripts/inspect_asset.py", "references/design-workflow.md", "references/artwork-rules.md",
-        "assets/prompts/"],
-    "nutra-print-handoff": [
-        "scripts/pdf_check.py", "references/print-handoff.md", "references/artwork-rules.md",
-        "references/trademarks-branded-ingredients.md"],
-    "fssai-regulatory-watch": [
-        "scripts/fetch_fssai.py", "references/watch-method.md", "references/README.md"] + REF_CORE,
+        "data/claims-patterns.json", "references/market-research-method.md",
+        "assets/market-brief-template.md", "assets/competitors-template.csv"],
+    "fssai-product-category": RULES + COMMON + ["scripts/find_ingredient.py", "spec/"],
+    "nutra-formulation-limits": RULES + COMMON + ["scripts/check_formulation.py", "scripts/find_ingredient.py", "spec/"],
+    "nutra-claims-check": RULES + ["scripts/claims_scan.py", "data/claims-patterns.json"],
+    "fssai-label-content": RULES + COMMON + ["scripts/build_label_content.py", "scripts/claims_scan.py",
+                                             "data/claims-patterns.json", "spec/"],
+    "nutra-label-artwork": RULES + ["scripts/render_label.mjs", "references/artwork-rules.md", "assets/tokens.example.json"],
+    "nutra-design-concepts": ["scripts/inspect_asset.py", "references/design-workflow.md",
+                              "references/artwork-rules.md", "assets/prompts/"],
+    "nutra-print-handoff": ["scripts/pdf_check.py", "references/print-handoff.md", "references/artwork-rules.md",
+                            "references/trademarks-branded-ingredients.md"],
+    "fssai-regulatory-watch": RULES + ["scripts/fetch_fssai.py", "references/watch-method.md"],
 }
 
 

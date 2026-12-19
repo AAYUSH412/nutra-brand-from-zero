@@ -1,6 +1,6 @@
 {
   "name": "nutra-brand-from-zero",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Build an Indian nutraceutical or health-supplement brand from zero with an AI agent: market research, FSSAI category and ingredient schedules, formulation limits and %RDA, claims check, mandatory label content, measured print-ready label artwork, design concepts with image models, print hand-off, and a watch for new FSSAI rules. Drafts for professional review, not legal advice.",
   "author": { "name": "Aayush Vaghela", "email": "aayushvaghela12@gmail.com", "url": "https://aayush-vaghela.vercel.app" },
   "homepage": "https://github.com/AAYUSH412/nutra-brand-from-zero",

@@ -39,7 +39,11 @@ Check both, and apply the stricter where they differ.
    - disease-targeted, sportsperson, weight management, pregnancy → possibly **FSDU**: say this
      pack doesn't cover it, recommend a consultant
    The front panel must print the matching word ("NUTRACEUTICAL" or "HEALTH SUPPLEMENT").
-6. **Salts and chelates** of vitamins/minerals: remind the user that the FBO must notify FSSAI in
+6. **Botanical cautions.** For every botanical, check `references/botanical-advisory-2026-10-15.md`
+   (FSSAI advisory 15 Oct 2026, Annexure I: 16 botanicals with mandatory caution statements,
+   matched on Latin name **and** part). Report the caution the label must carry, or "not on
+   Annexure I". The advisory also requires the plant part on the label for every botanical.
+7. **Salts and chelates** of vitamins/minerals: remind the user that the FBO must notify FSSAI in
    writing when using them (Office Order 06 May 2026).
 
 ## Output
