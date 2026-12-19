@@ -10,7 +10,8 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # 24.04: Python 3.9 (macOS system Python) is not built for the 26.04 runner
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,7 +32,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Render the example label (headless Chrome is preinstalled on ubuntu-latest)
+      - name: Render the example label (Chrome is preinstalled on the runner)
         run: |
           mkdir -p out
           python3 -I shared/scripts/build_label_content.py shared/spec/example-spec.json --out out
