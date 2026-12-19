@@ -5,3 +5,5 @@ out/
 evals/results/
 plugins/*/evals/results/
 .env
+# private project notes, kept locally only
+docs/

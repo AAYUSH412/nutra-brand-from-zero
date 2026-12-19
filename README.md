@@ -15,7 +15,7 @@ Works in Claude Code, Codex, Cursor, GitHub Copilot and 70+ other agents that re
 > date its rules were last checked. Rule files have **not yet been reviewed by a regulatory
 > professional**. See [DISCLAIMER.md](DISCLAIMER.md).
 
-![Example label rendered and measured by the pack](docs/images/example-label.png)
+![Example label rendered and measured by the pack](.github/example-label.png)
 *An invented example product rendered by `nutra-label-artwork`: every check passed (letter height,
 leading, safe area, overflow, veg mark 6.1 mm square / 3.1 mm circle, no Type3 fonts). The brand,
 addresses and licence numbers are fake.*
@@ -84,7 +84,8 @@ FSSAI changed supplement labelling rules twice in late 2026. The pack handles th
 4. **Stricter wins.** Where the 2016 and 2022 nutraceutical texts differ, the stricter rule applies
    and the overlap is flagged.
 
-Background and the reasons behind each rule: [docs/planning/04-lessons-to-rules.md](docs/planning/04-lessons-to-rules.md).
+Why each rule exists: the rule files in [shared/references/](shared/references/) cite their sources, and
+[artwork-rules.md](shared/references/artwork-rules.md) records the print defects behind each artwork check.
 
 ## Contributing
 
